@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makanan Khas Jogja - Kuliner Tradisional Istimewa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            color: #2c1810;
+            overflow-x: hidden;
+        }
+
+        .parallax-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqRlHSrog8-Zn1HF2n0IBRqv8dKwTM-Fc8dQ&s');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: 0;
+        }
+
+        .parallax-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(139, 69, 19, 0.7);
+        }
+
+        .shadow-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.08;
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, #000 10px, #000 20px),
+                              repeating-linear-gradient(-45deg, transparent, transparent 10px, #000 10px, #000 20px);
+            pointer-events: none;
+            z-index: 1;
+            animation: patternMove 20s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(20px, 20px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(255, 248, 220, 0.98);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 3px solid #8B4513;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #8B4513;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #D2691E;
+            font-style: italic;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .food-card {
+            background: rgba(255, 248, 220, 0.98);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+            border: 3px solid #8B4513;
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .food-card:nth-child(1) { animation-delay: 0.1s; }
+        .food-card:nth-child(2) { animation-delay: 0.2s; }
+        .food-card:nth-child(3) { animation-delay: 0.3s; }
+        .food-card:nth-child(4) { animation-delay: 0.4s; }
+        .food-card:nth-child(5) { animation-delay: 0.5s; }
+        .food-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .food-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .food-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 3px solid #8B4513;
+            transition: transform 0.5s ease;
+        }
+
+        .food-card:hover .food-image {
+            transform: scale(1.1);
+        }
+
+        .food-content {
+            padding: 20px;
+        }
+
+        .food-name {
+            font-size: 1.8em;
+            color: #8B4513;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .food-description {
+            color: #5c4033;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #D2691E, #8B4513);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            animation: priceGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes priceGlow {
+            0%, 100% { box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+            50% { box-shadow: 0 4px 20px rgba(255,215,0,0.6); }
+        }
+
+        .badge {
+            display: inline-block;
+            background: #228B22;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-top: 10px;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #8B4513;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .checkout-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255,215,0,0.5);
+            background: linear-gradient(135deg, #FFA500, #FFD700);
+        }
+
+        .checkout-btn:active {
+            transform: scale(0.98);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background: rgba(255, 248, 220, 0.98);
+            border-radius: 15px;
+            color: #8B4513;
+            font-size: 1.1em;
+            border: 3px solid #8B4513;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .decorative-element {
+            text-align: center;
+            font-size: 2em;
+            margin: 20px 0;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: #FFF8DC;
+            margin: 10% auto;
+            padding: 30px;
+            border: 3px solid #8B4513;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            animation: slideIn 0.4s ease;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            color: #8B4513;
+            float: right;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #D2691E;
+        }
+
+        .modal h2 {
+            color: #8B4513;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .modal p {
+            color: #5c4033;
+            font-size: 1.2em;
+            margin: 15px 0;
+        }
+
+        .confirm-btn {
+            background: linear-gradient(135deg, #228B22, #32CD32);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .confirm-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(34,139,34,0.5);
+        }
+
+        .cart-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #8B4513;
+            padding: 20px 25px;
+            border-radius: 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            z-index: 999;
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .cart-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(255,215,0,0.6);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #DC143C;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7em;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        .cart-modal {
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            background: #FFF;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 2px solid #D2691E;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-size: 1.2em;
+            color: #8B4513;
+            font-weight: bold;
+        }
+
+        .cart-item-price {
+            color: #D2691E;
+            font-size: 1.1em;
+        }
+
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            background: #8B4513;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+        }
+
+        .qty-btn:hover {
+            background: #D2691E;
+            transform: scale(1.1);
+        }
+
+        .qty-num {
+            font-size: 1.2em;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            background: #DC143C;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background: #8B0000;
+            transform: scale(1.05);
+        }
+
+        .cart-total {
+            background: #8B4513;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .checkout-final-btn {
+            background: linear-gradient(135deg, #228B22, #32CD32);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-final-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(34,139,34,0.5);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px;
+            color: #8B4513;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="parallax-bg"></div>
+    <div class="shadow-pattern"></div>
+    
+    <div class="container">
+        <header>
+            <h1>🏛️ Kuliner Khas Jogja 🏛️</h1>
+            <p class="subtitle">Cita Rasa Istimewa, Harga Terjangkau</p>
+            <p style="margin-top: 15px; color: #5c4033;">Nikmati kelezatan makanan tradisional Yogyakarta dengan harga yang ramah di kantong</p>
+        </header>
+
+        <div class="decorative-element">✦ ✦ ✦</div>
+
+        <div class="food-grid">
+            <div class="food-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjzngMOPQ_PGDUq0exkFHFpRSwiMmrvV-CEfJZyyQEdTRXp2rubwKiLDGjqCc9VoisX-4&usqp=CAU" alt="Gudeg" class="food-image">
+                <div class="food-content">
+                    <div class="food-name">Gudeg Jogja</div>
+                    <p class="food-description">Makanan khas yang terbuat dari nangka muda dimasak dengan santan dan gula merah. Disajikan dengan ayam, telur, krecek, dan sambal goreng krecek. Rasa manis gurih yang khas!</p>
+                    <div class="price-tag">Rp 10.000 - 15.000</div>
+                    <div class="badge">⭐ Paling Populer</div>
+                    <button class="checkout-btn" onclick="checkout('Gudeg Jogja', 'Rp 10.000 - 15.000')">Pesan 🛒</button>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="https://imgcdn.espos.id/@espos/images/2023/03/bakpia-2.jpg?quality=60" alt="Bakpia" class="food-image">
+                <div class="food-content">
+                    <div class="food-name">Bakpia Pathuk</div>
+                    <p class="food-description">Kue tradisional berbentuk bulat berisi kacang hijau yang manis. Kulitnya lembut dan isinya legit. Cocok untuk oleh-oleh khas Jogja yang terjangkau!</p>
+                    <div class="price-tag">Rp 20.000 - 30.000/box</div>
+                    <div class="badge">🎁 Oleh-oleh Favorit</div>
+                    <button class="checkout-btn" onclick="checkout('Bakpia Pathuk', 'Rp 20.000 - 30.000/box')">Pesan 🛒</button>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoVZ5AMshD_snTL9ppcgOhlrKRWVg0REaRSg&s" alt="Sate Klathak" class="food-image">
+                <div class="food-content">
+                    <div class="food-name">Sate Klathak</div>
+                    <p class="food-description">Sate kambing khas Jogja yang ditusuk dengan jeruji sepeda (klathak). Dibakar tanpa bumbu, hanya diberi garam dan merica, menghasilkan rasa daging yang natural dan gurih.</p>
+                    <div class="price-tag">Rp 1.000/tusuk</div>
+                    <div class="badge">🔥 Harga Spesial!</div>
+                    <button class="checkout-btn" onclick="checkout('Sate Klathak', 'Rp 1.000/tusuk')">Pesan 🛒</button>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7Yvp3G9YsCojdf3pXsFpFCmEZtTV0awrtcw&s" alt="Yangko" class="food-image">
+                <div class="food-content">
+                    <div class="food-name">Yangko</div>
+                    <p class="food-description">Kue tradisional kenyal terbuat dari tepung ketan dengan isian kacang. Teksturnya lembut dan manis, dibungkus dengan taburan kelapa. Sangat cocok untuk teman minum teh!</p>
+                    <div class="price-tag">Rp 10.000/box</div>
+                    <div class="badge">🍵 Teman Ngopi</div>
+                    <button class="checkout-btn" onclick="checkout('Yangko', 'Rp 10.000/box')">Pesan 🛒</button>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTujMYpCwRpALPszVFYiQOaYiAm7vIMDQV-8Q&s" alt="Oseng Mercon" class="food-image">
+                <div class="food-content">
+                    <div class="food-name">Oseng Mercon</div>
+                    <p class="food-description">Tumisan pedas berisi daging, sayuran, dan cabai rawit yang banyak! Dinamakan mercon karena pedasnya yang bikin meledak di lidah. Cocok untuk pecinta pedas!</p>
+                    <div class="price-tag">Rp 12.000 - 18.000</div>
+                    <div class="badge">🌶️ Super Pedas!</div>
+                    <button class="checkout-btn" onclick="checkout('Oseng Mercon', 'Rp 12.000 - 18.000')">Pesan 🛒</button>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzjpT2YI-Lmvumgelpw_1U7S-JcTcOVsFm9w&s" alt="Wedang Ronde" class="food-image">
+                <div class="food-content">
+                    <div class="food-name">Wedang Ronde</div>
+                    <p class="food-description">Minuman hangat berisi bola-bola ketan berisi kacang, disajikan dalam kuah jahe manis. Dilengkapi kolang-kaling dan kacang tanah. Pas untuk malam yang dingin!</p>
+                    <div class="price-tag">Rp 3.000 - 5.000</div>
+                    <div class="badge">☕ Hangat & Murah</div>
+                    <button class="checkout-btn" onclick="checkout('Wedang Ronde', 'Rp 3.000 - 5.000')">Pesan 🛒</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="decorative-element">✦ ✦ ✦</div>
+
+        <footer>
+            <p style="font-weight: bold; font-size: 1.2em; margin-bottom: 10px;">🏺 Jogja Istimewa 🏺</p>
+            <p>Jelajahi kelezatan kuliner tradisional Yogyakarta dengan harga yang ramah di kantong</p>
+            <p style="margin-top: 10px; font-style: italic;">"Mangan Ora Mangan Sing Penting Kumpul"</p>
+        </footer>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>✅ Ditambahkan ke Keranjang</h2>
+            <p><strong id="orderName"></strong></p>
+            <p>Harga: <strong id="orderPrice"></strong></p>
+            <p style="color: #228B22; font-size: 1.1em;">Item berhasil ditambahkan!</p>
+            <button class="confirm-btn" onclick="closeModal()">Lanjut Belanja</button>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal">
+            <span class="close" onclick="closeCartModal()">&times;</span>
+            <h2>🛒 Keranjang Belanja</h2>
+            <div id="cartItems"></div>
+            <div id="cartTotal"></div>
+            <button class="checkout-final-btn" onclick="finalCheckout()">💳 Checkout Sekarang</button>
+        </div>
+    </div>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSuccessModal()">&times;</span>
+            <h2>🎉 Pesanan Berhasil!</h2>
+            <p style="font-size: 3em;">✅</p>
+            <p style="color: #228B22; font-size: 1.3em;">Terima kasih atas pesanan Anda!</p>
+            <p style="margin-top: 15px;">Pesanan Anda sedang diproses.</p>
+            <p>Kami akan menghubungi Anda segera.</p>
+            <button class="confirm-btn" onclick="closeSuccessModal()">Tutup</button>
+        </div>
+    </div>
+
+    <div class="cart-float" onclick="openCart()">
+        🛒
+        <span class="cart-badge" id="cartBadge">0</span>
+    </div>
+
+    <script>
+        let cart = [];
+
+        window.addEventListener('scroll', function() {
+            const parallax = document.querySelector('.parallax-bg');
+            let scrollPosition = window.pageYOffset;
+            parallax.style.transform = 'translateY(' + scrollPosition * 0.5 + 'px)';
+        });
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartBadge').textContent = totalItems;
+        }
+
+        function checkout(foodName, price) {
+            const existingItem = cart.find(item => item.name === foodName);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    name: foodName,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            updateCartBadge();
+            document.getElementById('orderName').textContent = foodName;
+            document.getElementById('orderPrice').textContent = price;
+            document.getElementById('orderModal').style.display = 'block';
+        }
+
+        function openCart() {
+            displayCart();
+            document.getElementById('cartModal').style.display = 'block';
+        }
+
+        function displayCart() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartTotalDiv = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<div class="empty-cart">🛒 Keranjang masih kosong<br>Yuk belanja makanan khas Jogja!</div>';
+                cartTotalDiv.innerHTML = '';
+                return;
+            }
+            
+            let html = '';
+            cart.forEach((item, index) => {
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">${item.price}</div>
+                        </div>
+                        <div class="cart-item-qty">
+                            <button class="qty-btn" onclick="decreaseQty(${index})">-</button>
+                            <span class="qty-num">${item.quantity}</span>
+                            <button class="qty-btn" onclick="increaseQty(${index})">+</button>
+                            <button class="remove-btn" onclick="removeItem(${index})">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItemsDiv.innerHTML = html;
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartTotalDiv.innerHTML = `
+                <div class="cart-total">
+                    Total Item: ${totalItems}
+                    <br>
+                    <span style="font-size: 0.8em;">Silakan checkout untuk melanjutkan pemesanan</span>
+                </div>
+            `;
+        }
+
+        function increaseQty(index) {
+            cart[index].quantity++;
+            updateCartBadge();
+            displayCart();
+        }
+
+        function decreaseQty(index) {
+            if (cart[index].quantity > 1) {
+                cart[index].quantity--;
+                updateCartBadge();
+                displayCart();
+            }
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartBadge();
+            displayCart();
+        }
+
+        function finalCheckout() {
+            if (cart.length === 0) {
+                alert('Keranjang masih kosong!');
+                return;
+            }
+            
+            closeCartModal();
+            document.getElementById('successModal').style.display = 'block';
+            
+            setTimeout(() => {
+                cart = [];
+                updateCartBadge();
+            }, 1000);
+        }
+
+        function closeModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+
+        function closeCartModal() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const orderModal = document.getElementById('orderModal');
+            const cartModal = document.getElementById('cartModal');
+            const successModal = document.getElementById('successModal');
+            
+            if (event.target == orderModal) {
+                orderModal.style.display = 'none';
+            }
+            if (event.target == cartModal) {
+                cartModal.style.display = 'none';
+            }
+            if (event.target == successModal) {
+                successModal.style.display = 'none';
+            }
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.food-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
